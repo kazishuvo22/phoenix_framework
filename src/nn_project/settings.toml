@@ -1,0 +1,24 @@
+# nn_project - Phoenix Framework Configuration
+
+[job_server.api]
+host = "127.0.0.1"
+port = 8000
+
+[job_server.celery]
+broker_url = "redis://localhost:6379/0"
+result_backend = "redis://localhost:6379/0"
+
+# ========== SHARED DATASOURCES ==========
+# These datasources are available to ALL modules via datasource_manager
+
+[job_server.datasources]
+  # Example: Shared user database accessible by all modules
+  # [job_server.datasources.shared_users_db]
+  # provider = "pgsql"
+  # url = "postgresql+asyncpg://phoenix:phoenix_password@localhost/users_db"
+  # database = "users_db"
+
+# ========== CUSTOM SETTINGS ==========
+[job_server.custom]
+environment = "development"
+log_level = "INFO"

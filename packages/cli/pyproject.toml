@@ -1,0 +1,18 @@
+[project]
+name = "job-server-cli"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "typer",
+    "job-server-core"
+]
+
+[tool.uv.sources]
+job-server-core = { workspace = true }
+
+[project.scripts]
+job-server = "job_server_cli.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

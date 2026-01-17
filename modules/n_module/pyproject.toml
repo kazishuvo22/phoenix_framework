@@ -1,0 +1,22 @@
+[project]
+name = "n_module"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ['job-server-core', 'alembic']
+
+[project.scripts]
+n_module = "n_module.cli:main"
+
+[project.entry-points."job_server.jobs"]
+n_module = "n_module.jobs"
+
+[project.entry-points."job_server.api"]
+n_module = "n_module.api"
+
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["n_module*"]

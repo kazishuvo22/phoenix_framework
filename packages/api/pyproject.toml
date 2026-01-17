@@ -1,0 +1,13 @@
+[project]
+name = "job-server-api"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "job-server-core",
+    "prometheus-client"
+]
+
+[tool.uv.sources]
+job-server-core = { workspace = true }

@@ -1,0 +1,39 @@
+[project]
+name = "nn_project"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = [
+    "job-server-core",
+    "job-server-api",
+    "job-server-cli"
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+    "pytest-cov>=7.0.0",
+    "httpx>=0.28.1",
+]
+dev = [
+    "ruff>=0.1.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "modules/*"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "modules/*/tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+asyncio_mode = "auto"
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--tb=short",
+]

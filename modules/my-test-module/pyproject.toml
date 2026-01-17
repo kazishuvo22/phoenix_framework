@@ -1,0 +1,22 @@
+[project]
+name = "my-test-module"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ['job-server-core', 'alembic']
+
+[project.scripts]
+my-test-module = "my_test_module.cli:main"
+
+[project.entry-points."job_server.jobs"]
+my-test-module = "my_test_module.jobs"
+
+[project.entry-points."job_server.api"]
+my-test-module = "my_test_module.api"
+
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["my_test_module*"]

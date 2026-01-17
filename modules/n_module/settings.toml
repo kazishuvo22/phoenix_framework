@@ -1,0 +1,11 @@
+# n_module Module Configuration
+
+[datasources.main_db]
+    provider = "pgsql"
+    url = "postgresql+asyncpg://phoenix:phoenix_password@localhost/n_module_db"
+    database = "n_module_db"
+
+[custom]
+    # Add your custom settings here
+    api_key = "change_me"
+    debug = true

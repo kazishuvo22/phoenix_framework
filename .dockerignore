@@ -1,0 +1,19 @@
+# Exclude caches and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.git/
+*.log
+.DS_Store
+
+# DON'T exclude modules/ - we need them!
+# DON'T exclude packages/ - we need them!

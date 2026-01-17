@@ -1,0 +1,22 @@
+[project]
+name = "hello-world"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ['job-server-core']
+
+[project.scripts]
+hello-world = "hello_world.cli:main"
+
+[project.entry-points."job_server.jobs"]
+hello-world = "hello_world.jobs"
+
+[project.entry-points."job_server.api"]
+hello-world = "hello_world.api"
+
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hello_world*"]

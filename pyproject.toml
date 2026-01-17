@@ -1,0 +1,66 @@
+[project]
+name = "phoenix-framework"
+version = "0.1.0"
+requires-python = ">=3.10"
+description = "Phoenix Job Server Framework - Modular async job processing platform"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Phoenix Framework Team" }
+]
+keywords = ["celery", "jobs", "async", "fastapi", "framework", "background-tasks"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+# Install all packages at once
+dependencies = [
+    "job-server-core",
+    "job-server-api",
+    "job-server-cli"
+]
+
+[project.optional-dependencies]
+all = [
+    "job-server-core",
+    "job-server-api",
+    "job-server-cli"
+]
+test = [
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+    "pytest-cov>=7.0.0",
+    "httpx>=0.28.1",
+]
+dev = [
+    "ruff>=0.1.0",
+    "black>=23.0.0",
+    "mypy>=1.0.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "packages/*"
+]
+
+[tool.uv.sources]
+job-server-core = { workspace = true }
+job-server-api = { workspace = true }
+job-server-cli = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "packages/*/tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+asyncio_mode = "auto"
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--tb=short",
+    "--cov-report=term-missing",
+]
